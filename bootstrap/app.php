@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\AddStrictTransportSecurityHeader;
 use App\Http\Middleware\AddSecurityHeaders;
 use App\Providers\AppServiceProvider;
 use Illuminate\Foundation\Application;
@@ -16,6 +17,8 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware) {
+        $middleware->append(AddStrictTransportSecurityHeader::class);
+
         $middleware->redirectUsersTo(AppServiceProvider::HOME);
 
         $middleware->api('throttle:api');
